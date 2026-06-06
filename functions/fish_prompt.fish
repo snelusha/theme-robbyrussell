@@ -4,7 +4,9 @@
 #   set -g theme_display_git_untracked no
 
 function _git_branch_name
-  echo (command git symbolic-ref HEAD 2> /dev/null | sed -e 's|^refs/heads/||')
+  command git symbolic-ref --quiet --short HEAD 2> /dev/null
+  or command git describe --tags --exact-match HEAD 2> /dev/null
+  or command git rev-parse --short HEAD 2> /dev/null
 end
 
 function _is_git_dirty
